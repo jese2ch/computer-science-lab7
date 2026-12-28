@@ -1,0 +1,26 @@
+digraph robot {
+graph [bgcolor="white",pad=.22,nodesep=.45,ranksep=.28]
+node [fontname="DejaVu Sans", fontsize=12,style=filled,fillcolor="#e8f2fe",color="#39608b",shape=box]
+edge [fontname="DejaVu Sans",fontsize=11,color="#344b64",arrowsize=.7]
+start [shape=oval,label="Начало · чтение карты"]
+node [shape=diamond,fillcolor="#fff3cd"]
+valid [label="Формат верен?"]
+goal [label="Робот на G?"]
+seen [label="Состояние уже было?"]
+more [label="Остались варианты?"]
+ok [label="В границах и не стена?"]
+node [shape=oval,fillcolor="#ffe2dc"]
+err [label="Ошибка входа"]
+cycle [label="cycle"]
+trap [label="trapped"]
+found [label="found",fillcolor="#c5efdc"]
+node [shape=box,fillcolor="#e8f2fe"]
+init [label="Старт S, курс на восток\nПуть = [S], checks = 0, история пуста"]
+save [label="Запомнить строку, столбец и курс\nПорядок: вправо, прямо, влево, назад"]
+next [label="Взять следующий вариант\nВычислить соседа, checks += 1"]
+step [label="Изменить курс, сделать шаг\nДобавить координаты в путь"]
+start->valid; valid->err[label="нет"];valid->init[label="да"];init->goal
+goal->found[label="да"];goal->seen[label="нет"];seen->cycle[label="да"];seen->save[label="нет"];save->more
+more->trap[label="нет"];more->next[label="да"];next->ok;ok->more:w[label="нет",constraint=false];ok->step[label="да"]; step:e->goal:e[label="новый шаг",constraint=false]
+{rank=same;valid;err}{rank=same;found;goal}{rank=same;cycle;seen}{rank=same;more;trap}
+}
